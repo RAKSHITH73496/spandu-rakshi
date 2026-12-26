@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spandu ❤️ Rakshi — Our Little World</title>
+  <style>
+    :root {
+      --bg1: #1d0c19;
+      --bg2: #3d1433;
+      --card: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.22);
+      --text: #fff7fb;
+      --muted: #f5d3e5;
+      --pink: #ff5d8f;
+      --peach: #ffb3c6;
+      --gold: #ffd166;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, var(--bg2), var(--bg1) 70%);
+      padding: 18px 14px 40px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .couple-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 93, 143, 0.2);
+      border: 1px solid rgba(255, 179, 198, 0.45);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      letter-spacing: 0.01em;
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 6px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      backdrop-filter: blur(12px);
+      z-index: 10;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      color: #260715;
+      box-shadow: 0 6px 18px rgba(255, 93, 143, 0.35);
+    }
+
+    .page {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+      animation: fadeIn 0.28s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .photo-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      display: block;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--peach);
+      font-weight: 700;
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .quote-box {
+      background: rgba(0, 0, 0, 0.26);
+      border-left: 3px solid var(--pink);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      line-height: 1.55;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, var(--pink), var(--peach));
+      color: #240614;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .upload-hint {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px dashed rgba(255, 209, 102, 0.5);
+      font-size: 0.82rem;
+      color: #ffe8b0;
+      line-height: 1.45;
+    }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    label.file-btn {
+      display: block;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    input[type="file"] { display: none; }
+
+    .coupon {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 2px dashed var(--peach);
+      background: rgba(255, 93, 143, 0.16);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -24px;
+      font-size: 20px;
+      pointer-events: none;
+      animation: floatUp 4.2s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.92; }
+      100% { transform: translateY(-105vh) scale(1.35); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="couple-pill">Spandu 🌸 Rakshi • Forever Match</div>
+      <h1>Our Little Dream World 💕</h1>
+    </header>
+
+    <nav aria-label="Pages">
+      <button class="nav-btn active" data-page="home">1. Us</button>
+      <button class="nav-btn" data-page="dream">2. Babies</button>
+      <button class="nav-btn" data-page="notes">3. Love</button>
+      <button class="nav-btn" data-page="coupon">4. Promise</button>
+    </nav>
+
+    <!-- PAGE 1: US -->
+    <section class="page active" id="page-home">
+      <div class="quote-box">
+        "Spandu, ninna navvu nodida kshana nanna full world light aagutte. Namma jodi simple alla — idu nanna favorite story."
+      </div>
+
+      <div class="grid-2">
+        <div class="photo-card">
+          <img id="img-spandu" src="Snapchat-1421411716.jpg" alt="Spandu" onerror="this.src=svgAvatar('Spandu','#ff5d8f')" />
+          <div class="tag">HER • SPANDU</div>
+          <div class="caption">Cute glasses, soft smile ✨</div>
+        </div>
+        <div class="photo-card">
+          <img id="img-rakshi" src="IMG_20260821_134120.png" alt="Rakshi" onerror="this.src=svgAvatar('Rakshi','#4cc9f0')" />
+          <div class="tag">HIM • RAKSHI</div>
+          <div class="caption">Black hoodie, full care 🖤</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goPage('dream')">Next: See Our Dream Babies →</button>
+
+      <div class="upload-hint">
+        <strong>Tip:</strong> Same folder alli <code>Snapchat-1421411716.jpg</code>, <code>IMG_20260821_134120.png</code>, <code>girl-baby.png</code>, <code>boy-baby.png</code> ittare auto-load aagutte. Illa andre kelage phone inda direct select madbahudu:
+        <div class="upload-row">
+          <label class="file-btn">👧 Girl Baby Photo<input type="file" accept="image/*" onchange="previewImg(event,'img-girl')" /></label>
+          <label class="file-btn">👦 Boy Baby Photo<input type="file" accept="image/*" onchange="previewImg(event,'img-boy')" /></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: DREAM BABIES -->
+    <section class="page" id="page-dream">
+      <div class="quote-box">
+        "Spandu ge magu andre tumba ista alva? Ondhu chikka princess, inondhu naughty prince — namma future ge perfect match."
+      </div>
+
+      <div class="grid-2">
+        <div class="photo-card">
+          <img id="img-girl" src="girl-baby.jpg" alt="Cute Girl Baby" onerror="this.src=svgBaby('Princess','👧','#ff8fab')" />
+          <div class="tag">LITTLE GIRL</div>
+          <div class="caption">Amma's mini copy 🌸</div>
+        </div>
+        <div class="photo-card">
+          <img id="img-boy" src="boy-baby.jpg" alt="Cute Boy Baby" onerror="this.src=svgBaby('Prince','👦','#90e0ef')" />
+          <div class="tag">LITTLE BOY</div>
+          <div class="caption">Appa's brave buddy ⚡</div>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="burstHearts(12); goPage('notes')">Next: Love Lines →</button>
+    </section>
+
+    <!-- PAGE 3: LOVE LINES -->
+    <section class="page" id="page-notes">
+      <div class="quote-box" id="loveLine">
+        "Ondhu girl magu, ondhu boy magu — aaga neenu amma, naanu appa, namma mane full navvu."
+      </div>
+      <button class="btn-primary" id="nextLineBtn">Tap for Next Cute Line 💕</button>
+      <button class="btn-primary" style="background:rgba(255,255,255,0.16);color:#fff;margin-top:10px;" onclick="goPage('coupon')">
+        Next: Special Promise →
+      </button>
+    </section>
+
+    <!-- PAGE 4: PROMISE / COUPON -->
+    <section class="page" id="page-coupon">
+      <div class="coupon">
+        <div style="font-size:1.8rem;">🎟️💖</div>
+        <strong>Spandu × Rakshi Official Pass</strong><br />
+        • Unlimited late-night talks<br />
+        • Future family picnic + 2 ice creams<br />
+        • Rakshi's promise: Always by your side
+      </div>
+      <button class="btn-primary" onclick="burstHearts(20)">Send Floating Hearts ✨</button>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page");
+
+    function goPage(name) {
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.page === name));
+      pages.forEach(p => p.classList.toggle("active", p.id === "page-" + name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    buttons.forEach(btn => btn.addEventListener("click", () => {
+      goPage(btn.dataset.page);
+      burstHearts(4);
+    }));
+
+    const lines = [
+      "Ondhu girl magu, ondhu boy magu — aaga neenu amma, naanu appa, namma mane full navvu.",
+      "Spandu naguvaga nanna ellathara tension kooda marthu hogutte.",
+      "Black hoodie + glasses match aadha haage, namma life kooda 100% match.",
+      "Chikka papu aluthaaga neenu pacify madu, naanu iddaru photos tegithini 📸."
+    ];
+    let i = 0;
+    document.getElementById("nextLineBtn").addEventListener("click", () => {
+      i = (i + 1) % lines.length;
+      document.getElementById("loveLine").textContent = `"${lines[i]}"`;
+      burstHearts(7);
+    });
+
+    function previewImg(e, targetId) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { document.getElementById(targetId).src = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    function svgAvatar(label, color) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='520'><rect width='100%' height='100%' fill='#2b1126'/><circle cx='200' cy='210' r='82' fill='${color}' opacity='0.35'/><text x='50%' y='62%' dominant-baseline='middle' text-anchor='middle' fill='#fff' font-size='34' font-family='sans-serif'>${label}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function svgBaby(label, emoji, color) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='520'><rect width='100%' height='100%' fill='#261024'/><circle cx='200' cy='195' r='92' fill='${color}' opacity='0.28'/><text x='50%' y='42%' dominant-baseline='middle' text-anchor='middle' font-size='84'>${emoji}</text><text x='50%' y='72%' dominant-baseline='middle' text-anchor='middle' fill='#fff' font-size='30' font-family='sans-serif'>${label}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    function burstHearts(count = 6) {
+      const icons = ["💖", "🌸", "✨", "🫶", "💕"];
+      for (let k = 0; k < count; k++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "heart";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = Math.random() * 96 + "vw";
+          el.style.animationDuration = (3.4 + Math.random() * 2) + "s";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5800);
+        }, k * 90);
+      }
+    }
+  </script>
+</body>
+</html>
